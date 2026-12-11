@@ -1,0 +1,57 @@
+
+! X12 = antal vagnar från station 1 till 2, Y12 = 1 om ett tåg körs från 1 till 2;
+! W = 1 om vagnar skickas från station 1 till 4 eller 5 (trängsel);
+
+! Målfunktion: vagnkostnad + tågkostnad + trängselkostnad P = 50;
+MIN =
+  10*X12 + 12*X13 + 15*X14 + 18*X15 + 10*X21 +
+  5*X23 + 12*X24 + 18*X25 + 12*X31 + 5*X32 +
+  4*X34 + 12*X35 + 15*X41 + 12*X42 + 4*X43 +
+  4*X45 + 18*X51 + 18*X52 + 12*X53 + 4*X54 +
+  25*Y12 + 29*Y13 + 35*Y14 + 50*Y15 + 25*Y21 +
+  13*Y23 + 29*Y24 + 48*Y25 + 29*Y31 + 13*Y32 +
+  10*Y34 + 27*Y35 + 35*Y41 + 29*Y42 + 10*Y43 +
+  9*Y45 + 50*Y51 + 48*Y52 + 27*Y53 + 9*Y54 +
+  50*W;
+
+! Flödesbalans: ut - in = s - d för varje station;
+X12 + X13 + X14 + X15 - X21 - X31 - X41 - X51 = 15;
+X21 + X23 + X24 + X25 - X12 - X32 - X42 - X52 = 2;
+X31 + X32 + X34 + X35 - X13 - X23 - X43 - X53 = -2;
+X41 + X42 + X43 + X45 - X14 - X24 - X34 - X54 = -7;
+X51 + X52 + X53 + X54 - X15 - X25 - X35 - X45 = -8;
+
+! Inga vagnar utan tåg: X <= M*Y, med M = 35 (totalt antal vagnar);
+X12 <= 35*Y12;
+X13 <= 35*Y13;
+X14 <= 35*Y14;
+X15 <= 35*Y15;
+X21 <= 35*Y21;
+X23 <= 35*Y23;
+X24 <= 35*Y24;
+X25 <= 35*Y25;
+X31 <= 35*Y31;
+X32 <= 35*Y32;
+X34 <= 35*Y34;
+X35 <= 35*Y35;
+X41 <= 35*Y41;
+X42 <= 35*Y42;
+X43 <= 35*Y43;
+X45 <= 35*Y45;
+X51 <= 35*Y51;
+X52 <= 35*Y52;
+X53 <= 35*Y53;
+X54 <= 35*Y54;
+
+! Trängsel: om ett tåg går från 1 till 4 eller 5 måste W = 1;
+Y14 <= W;
+Y15 <= W;
+
+@BIN(Y12); @BIN(Y13); @BIN(Y14); @BIN(Y15); @BIN(Y21);
+@BIN(Y23); @BIN(Y24); @BIN(Y25); @BIN(Y31); @BIN(Y32);
+@BIN(Y34); @BIN(Y35); @BIN(Y41); @BIN(Y42); @BIN(Y43);
+@BIN(Y45); @BIN(Y51); @BIN(Y52); @BIN(Y53); @BIN(Y54);
+@BIN(W);
+
+
+

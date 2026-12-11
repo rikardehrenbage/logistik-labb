@@ -40,7 +40,8 @@ x1_62 + x4_62 + x5_62 <= 2000;
 x1_23 + x4_23 + x5_23 = X;
 x1_32 + x4_32 + x5_32 = Y;
 
-! Icke negativitet : kmr automatiskt i lingo;
+! Icke negativitet kmr automatiskt i lingo;
+
 
 
 
